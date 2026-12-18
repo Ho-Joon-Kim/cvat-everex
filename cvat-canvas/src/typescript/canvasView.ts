@@ -34,7 +34,7 @@ import {
     readPointsFromShape, setupSkeletonEdges, makeSVGFromTemplate,
     imageDataToDataURL, expandChannels, stringifyPoints, zipChannels,
     composeShapeDimensions, getRoundedRotation,
-    clamp,
+    clamp, objectNumber,
 } from './shared';
 import {
     Bounds, Extent, clampGroupDelta, clampEdges, unwrapAngle, clampRotationAngle, boundsFromGeometry,
@@ -916,7 +916,9 @@ export class CanvasViewImpl implements CanvasView, Listener {
             } else {
                 const drawnState = this.drawnStates[state.clientID];
                 // object has been changed or changed frame for a track
-                if (drawnState.updated !== state.updated || drawnState.frame !== state.frame) {
+                // serverID: saving assigns it without touching `updated`, and the text label shows it
+                if (drawnState.updated !== state.updated || drawnState.frame !== state.frame ||
+                    drawnState.serverID !== state.serverID) {
                     updated.push(state);
                 }
             }
@@ -3427,6 +3429,7 @@ export class CanvasViewImpl implements CanvasView, Listener {
     private saveState(state: any): DrawnState {
         const result = {
             clientID: state.clientID,
+            serverID: state.serverID,
             outside: state.outside,
             occluded: state.occluded,
             source: state.source,
@@ -3606,6 +3609,7 @@ export class CanvasViewImpl implements CanvasView, Listener {
 
             if (
                 drawnState.label.id !== state.label.id ||
+                drawnState.serverID !== state.serverID ||
                 pointsUpdated ||
                 rotationUpdated ||
                 drawnStateDescriptions.length !== stateDescriptions.length ||
@@ -4232,7 +4236,7 @@ export class CanvasViewImpl implements CanvasView, Listener {
         const withDimensions = content.includes('dimensions');
         const textFontSize = this.configuration.textFontSize || 12;
         const {
-            label, clientID, attributes, source, descriptions,
+            label, attributes, source, descriptions,
         } = state;
 
         const attrNames = Object.fromEntries(state.label.attributes.map((attr) => [attr.id, attr.name]));
@@ -4252,7 +4256,7 @@ export class CanvasViewImpl implements CanvasView, Listener {
         this.svgTexts[state.clientID] = this.adoptedText
             .text((block): void => {
                 block.tspan(`${withLabel ? label.name : ''} ` +
-                `${withID ? clientID : ''} ` +
+                `${withID ? objectNumber(state.serverID) : ''} ` +
                 `${withSource ? `(${source})` : ''}`).style({
                     'text-transform': 'uppercase',
                 });

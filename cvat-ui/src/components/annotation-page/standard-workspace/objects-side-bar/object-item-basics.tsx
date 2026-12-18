@@ -13,6 +13,7 @@ import { ColorBy } from 'reducers';
 import CVATTooltip from 'components/common/cvat-tooltip';
 import LabelSelector from 'components/label-selector/label-selector';
 import { ObjectType, ShapeType } from 'cvat-core-wrapper';
+import { objectNumber } from 'utils/object-number';
 import ItemMenu from './object-item-menu';
 import ColorPicker from './color-picker';
 
@@ -58,7 +59,6 @@ interface Props {
 function ItemTopComponent(props: Props): JSX.Element {
     const {
         readonly,
-        clientID,
         serverID,
         labelID,
         labels,
@@ -100,7 +100,7 @@ function ItemTopComponent(props: Props): JSX.Element {
     return (
         <Row align='middle'>
             <Col span={10}>
-                <Text style={{ fontSize: 12 }}>{clientID}</Text>
+                <Text style={{ fontSize: 12 }}>{objectNumber(serverID)}</Text>
                 {isGroundTruth ? <Text style={{ fontSize: 12 }}>&nbsp;GT</Text> : null}
                 <br />
                 <Text

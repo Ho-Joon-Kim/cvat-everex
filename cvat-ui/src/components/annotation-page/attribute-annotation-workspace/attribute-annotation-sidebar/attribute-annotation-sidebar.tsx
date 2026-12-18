@@ -347,7 +347,7 @@ function AttributeAnnotationSidebar(props: StateToProps & DispatchToProps): JSX.
                 <div className='cvat-sidebar-collapse-button-spacer' />
                 <ObjectSwitcher
                     currentLabel={activeObjectState.label.name}
-                    clientID={activeObjectState.clientID}
+                    serverID={activeObjectState.serverID}
                     occluded={activeObjectState.occluded}
                     objectsCount={filteredStates.length}
                     currentIndex={filteredStates.indexOf(activeObjectState)}

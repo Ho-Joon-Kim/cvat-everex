@@ -8,10 +8,11 @@ import Button from 'antd/lib/button';
 import { LeftOutlined, RightOutlined } from '@ant-design/icons';
 
 import CVATTooltip from 'components/common/cvat-tooltip';
+import { objectNumber } from 'utils/object-number';
 
 interface Props {
     currentLabel: string;
-    clientID: number;
+    serverID: number | null | undefined;
     occluded: boolean;
     objectsCount: number;
     currentIndex: number;
@@ -21,10 +22,10 @@ interface Props {
 
 function ObjectSwitcher(props: Props): JSX.Element {
     const {
-        currentLabel, clientID, objectsCount, currentIndex, nextObject, normalizedKeyMap,
+        currentLabel, serverID, objectsCount, currentIndex, nextObject, normalizedKeyMap,
     } = props;
 
-    const title = `${currentLabel} ${clientID} [${currentIndex + 1}/${objectsCount}]`;
+    const title = `${currentLabel} ${objectNumber(serverID)} [${currentIndex + 1}/${objectsCount}]`;
     return (
         <div className='cvat-attribute-annotation-sidebar-object-switcher'>
             <CVATTooltip title={`Previous object ${normalizedKeyMap.PREVIOUS_OBJECT}`}>
@@ -38,7 +39,7 @@ function ObjectSwitcher(props: Props): JSX.Element {
             </CVATTooltip>
             <CVATTooltip title={title}>
                 <Text className='cvat-text'>{currentLabel}</Text>
-                <Text className='cvat-text'>{` ${clientID} `}</Text>
+                <Text className='cvat-text'>{` ${objectNumber(serverID)} `}</Text>
                 <Text strong>{`[${currentIndex + 1}/${objectsCount}]`}</Text>
             </CVATTooltip>
             <CVATTooltip title={`Next object ${normalizedKeyMap.NEXT_OBJECT}`}>
