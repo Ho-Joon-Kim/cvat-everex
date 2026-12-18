@@ -38,6 +38,7 @@ interface Vector2D {
 
 export interface DrawnState {
     clientID: number;
+    serverID?: number | null;
     outside?: boolean;
     occluded?: boolean;
     hidden?: boolean;
@@ -56,6 +57,14 @@ export interface DrawnState {
     group: any;
     color: string;
     elements: DrawnState[] | null;
+}
+
+// The number shown in an object's text label: last four digits of the server ID,
+// "new" until the object is first saved.
+// Keep in sync with objectNumber() in cvat-ui/src/utils/object-number.ts.
+export function objectNumber(serverID: number | null | undefined): string {
+    if (!serverID) return 'new';
+    return String(serverID % 10000).padStart(4, '0');
 }
 
 // Translate point array from the canvas coordinate system
