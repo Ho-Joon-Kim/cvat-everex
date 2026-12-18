@@ -83,6 +83,9 @@ function AnnotationMenuComponent(): JSX.Element {
 
     const changeState = useCallback((state: JobState) => {
         dispatch(updateJobAsync(jobInstance, { state })).then(() => {
+            // Job.save() updates the same instance in place, so the store selector does not
+            // re-render this menu; refresh the highlighted state here.
+            setJobState(jobInstance.state);
             message.info('Job state updated', 2);
         });
     }, [jobInstance]);
