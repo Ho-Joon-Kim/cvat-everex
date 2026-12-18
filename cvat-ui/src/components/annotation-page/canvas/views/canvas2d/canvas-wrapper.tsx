@@ -74,6 +74,7 @@ import CanvasTipsComponent from './canvas-hints';
 
 const cvat = getCore();
 const MAX_DISTANCE_TO_OPEN_SHAPE = 50;
+const HIDDEN_KEYPOINT_HOLD_MARGIN = 6; // screen px around a hidden active keypoint
 const IS_MAC = platformInfoV2().toLowerCase().includes('mac');
 
 // INNO-156: the keypoint selection toggle key — ⌘ on mac, Ctrl elsewhere
@@ -988,6 +989,12 @@ class CanvasWrapperComponent extends React.PureComponent<Props> {
             return;
         }
 
+        if (!event.detail.activatedElementID && this.isPointerOnHiddenActiveElement(event.detail)) {
+            // keep the hidden keypoint active, so the next "H" shows it again
+            // instead of hiding the whole skeleton
+            return;
+        }
+
         const result = await jobInstance.annotations.select(event.detail.states, event.detail.x, event.detail.y);
         if (result && result.state) {
             if ([ShapeType.POLYLINE, ShapeType.POINTS].includes(result.state.shapeType)) {
@@ -1120,6 +1127,24 @@ class CanvasWrapperComponent extends React.PureComponent<Props> {
             canvasInstance.select(result.state);
         }
     };
+
+    // A hidden keypoint is not drawn, so the pointer resting on it no longer hovers it and the
+    // canvas falls back to activating the whole skeleton. True while the pointer stays within
+    // the keypoint's own (screen-space) radius plus a few pixels for hand jitter.
+    private isPointerOnHiddenActiveElement(detail: { x: number; y: number; states: ObjectState[] }): boolean {
+        const {
+            activatedStateID, activatedElementID, canvasInstance, controlPointsSize,
+        } = this.props;
+        if (activatedStateID === null || activatedElementID === null || !canvasInstance) return false;
+
+        const parent = detail.states.find((state) => state.clientID === activatedStateID);
+        const element = parent?.elements?.find((state) => state.clientID === activatedElementID);
+        if (!element?.hidden || element.points?.length !== 2) return false;
+
+        const [px, py] = element.points;
+        const radius = (controlPointsSize + HIDDEN_KEYPOINT_HOLD_MARGIN) / canvasInstance.geometry.scale;
+        return Math.hypot(detail.x - px, detail.y - py) <= radius;
+    }
 
     private activateOnCanvas(): void {
         const {
