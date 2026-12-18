@@ -115,7 +115,9 @@ export default (state = defaultState, action: ShortcutsActions | BoundariesActio
         }
         case BoundariesActionTypes.RESET_AFTER_ERROR:
         case AuthActionTypes.LOGOUT_SUCCESS: {
-            return { ...defaultState };
+            // Shortcuts are registered once, when component modules are first imported,
+            // so wiping keyMap here would leave them unbound until a page reload.
+            return { ...state, visibleShortcutsHelp: false };
         }
         default: {
             return state;
