@@ -23,11 +23,13 @@ interface Props {
     onClick: (event: React.MouseEvent) => void;
     highlight: () => void;
     blur: () => void;
+    onHoverStart: () => void;
+    onHoverEnd: () => void;
 }
 
 export default function HiddenIssueLabel(props: Props): ReactPortal {
     const {
-        issue, top, left, angle, scale, resolved, onClick, highlight, blur,
+        issue, top, left, angle, scale, resolved, onClick, highlight, blur, onHoverStart, onHoverEnd,
     } = props;
 
     const { id, comments } = issue;
@@ -68,8 +70,8 @@ export default function HiddenIssueLabel(props: Props): ReactPortal {
                 ref={ref}
                 id={elementID}
                 onClick={onClick}
-                onMouseEnter={highlight}
-                onMouseLeave={blur}
+                onMouseEnter={onHoverStart}
+                onMouseLeave={onHoverEnd}
                 style={{ top, left, transform: `scale(${scale}) rotate(${angle}deg)` }}
                 className='cvat-hidden-issue-label'
             >

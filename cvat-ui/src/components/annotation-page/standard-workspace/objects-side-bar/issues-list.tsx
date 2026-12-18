@@ -213,6 +213,8 @@ export default function LabelsListComponent(): JSX.Element {
                                     );
                                     if (element) {
                                         element.setAttribute('fill', 'url(#cvat_issue_region_pattern_2)');
+                                        // a resolved issue's region is hidden, show it while hovered
+                                        element.style.display = 'block';
                                     }
                                     dispatch(activateObject(null, null, null));
                                 }}
@@ -222,6 +224,9 @@ export default function LabelsListComponent(): JSX.Element {
                                     );
                                     if (element) {
                                         element.setAttribute('fill', 'url(#cvat_issue_region_pattern_1)');
+                                        if (frameIssue.resolved) {
+                                            element.style.display = 'none';
+                                        }
                                     }
                                 }}
                             >
