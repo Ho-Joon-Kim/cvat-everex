@@ -64,6 +64,7 @@ function AnnotationMenuComponent(): JSX.Element {
 
     const finishJob = useCallback(() => {
         dispatch(finishCurrentJobAsync(() => {
+            setJobState(jobInstance.state); // see changeState: the instance is updated in place
             message.open({
                 duration: 1,
                 type: 'success',
@@ -71,7 +72,7 @@ function AnnotationMenuComponent(): JSX.Element {
                 className: 'cvat-annotation-job-finished-success',
             });
         }));
-    }, []);
+    }, [jobInstance]);
 
     const openTask = useCallback(() => {
         history.push(`/tasks/${jobInstance.taskId}`);
@@ -83,6 +84,9 @@ function AnnotationMenuComponent(): JSX.Element {
 
     const changeState = useCallback((state: JobState) => {
         dispatch(updateJobAsync(jobInstance, { state })).then(() => {
+            // Job.save() updates the same instance in place, so the store selector does not
+            // re-render this menu; refresh the highlighted state here.
+            setJobState(jobInstance.state);
             message.info('Job state updated', 2);
         });
     }, [jobInstance]);
