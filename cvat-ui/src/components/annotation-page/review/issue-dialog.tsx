@@ -38,6 +38,8 @@ interface Props {
     comment: (message: string) => void;
     highlight: () => void;
     blur: () => void;
+    onHoverStart: () => void;
+    onHoverEnd: () => void;
 }
 
 export default function IssueDialog(props: Props): JSX.Element {
@@ -58,6 +60,8 @@ export default function IssueDialog(props: Props): JSX.Element {
         comment,
         highlight,
         blur,
+        onHoverStart,
+        onHoverEnd,
         clientCoordinates,
         canvasRect,
     } = props;
@@ -145,6 +149,8 @@ export default function IssueDialog(props: Props): JSX.Element {
             style={{ top: position.top, left: position.left, transform: `scale(${scale}) rotate(${angle}deg)` }}
             ref={ref}
             className='cvat-issue-dialog'
+            onMouseEnter={onHoverStart}
+            onMouseLeave={onHoverEnd}
         >
             <Row className='cvat-issue-dialog-header' justify='space-between'>
                 <Col>

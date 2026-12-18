@@ -248,6 +248,23 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
             }
         };
 
+        // hovering an issue on the canvas marks its region the same way as hovering it in the sidebar list
+        const onHoverStart = (): void => {
+            highlight();
+            const element = window.document.getElementById(`cvat_canvas_issue_region_${id}`);
+            if (element) {
+                element.setAttribute('fill', 'url(#cvat_issue_region_pattern_2)');
+            }
+        };
+
+        const onHoverEnd = (): void => {
+            const element = window.document.getElementById(`cvat_canvas_issue_region_${id}`);
+            if (element) {
+                element.setAttribute('fill', 'url(#cvat_issue_region_pattern_1)');
+            }
+            blur();
+        };
+
         if (expandedIssue === id) {
             issueDialogs.push(
                 <IssueDialog
@@ -261,6 +278,8 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
                     resolved={issueResolved}
                     highlight={highlight}
                     blur={blur}
+                    onHoverStart={onHoverStart}
+                    onHoverEnd={onHoverEnd}
                     clientCoordinates={canvasInstance.translateFromSVG([minX, minY]) as [number, number]}
                     canvasRect={canvasRect}
                     collapse={() => {
@@ -290,6 +309,8 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
                     resolved={issueResolved}
                     highlight={highlight}
                     blur={blur}
+                    onHoverStart={onHoverStart}
+                    onHoverEnd={onHoverEnd}
                     onClick={() => {
                         setExpandedIssue(id);
                     }}
