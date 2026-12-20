@@ -305,12 +305,23 @@ function mapDispatchToProps(dispatch: any): DispatchToProps {
     };
 }
 
+// "ID" ordering follows the number shown in the sidebar (last 4 digits of the server ID);
+// unsaved objects ("new") have no number and go after the numbered ones, newest last
+function compareByObjectNumber(a: ObjectState, b: ObjectState): number {
+    if (!a.serverID || !b.serverID) {
+        if (a.serverID) return -1;
+        if (b.serverID) return 1;
+        return (a.clientID as number) - (b.clientID as number);
+    }
+    return (a.serverID % 10000) - (b.serverID % 10000) || a.serverID - b.serverID;
+}
+
 function sortAndMap(objectStates: ObjectState[], ordering: StatesOrdering): number[] {
     let sorted = [];
     if (ordering === StatesOrdering.ID_ASCENT) {
-        sorted = [...objectStates].sort((a: any, b: any): number => a.clientID - b.clientID);
+        sorted = [...objectStates].sort(compareByObjectNumber);
     } else if (ordering === StatesOrdering.ID_DESCENT) {
-        sorted = [...objectStates].sort((a: any, b: any): number => b.clientID - a.clientID);
+        sorted = [...objectStates].sort((a, b) => compareByObjectNumber(b, a));
     } else if (ordering === StatesOrdering.UPDATED) {
         sorted = [...objectStates].sort((a: any, b: any): number => b.updated - a.updated);
     } else {
