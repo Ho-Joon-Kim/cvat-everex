@@ -9,6 +9,12 @@ import { AttributeType, ObjectType, ShapeType } from './enums';
 import { SerializedCollection } from './server-response-types';
 import { Attribute, Label } from './labels';
 
+// ObjectID is the number the UI shows for an object: the last four digits of its server ID.
+// Objects that are not saved yet have no number.
+function objectNumber(serverID: number | null | undefined): number | null {
+    return serverID ? serverID % 10000 : null;
+}
+
 function adjustName(name): string {
     return name.replace(/\./g, '\u2219');
 }
@@ -76,7 +82,8 @@ interface ConvertedObjectData {
     attr: Record<string, ConvertedAttributes>;
     label: string;
     serverID: number;
-    objectID: number;
+    objectID: number | null;
+    clientID: number | null; // identifies matched objects, not a filter field
     type: ObjectType;
     shape: ShapeType;
     occluded: boolean;
@@ -114,7 +121,8 @@ export default class AnnotationsFilter {
                 },
                 label: state.label.name,
                 serverID: state.serverID,
-                objectID: state.clientID,
+                objectID: objectNumber(state.serverID),
+                clientID: state.clientID,
                 type: state.objectType,
                 shape: state.shapeType,
                 occluded: state.occluded,
@@ -165,7 +173,8 @@ export default class AnnotationsFilter {
                     type: ObjectType.SHAPE,
                     shape: shape.type,
                     occluded: shape.occluded,
-                    objectID: shape.clientID ?? null,
+                    objectID: objectNumber(shape.id),
+                    clientID: shape.clientID ?? null,
                 };
             }),
             tags: collection.tags.map((tag) => {
@@ -182,7 +191,8 @@ export default class AnnotationsFilter {
                     type: ObjectType.SHAPE,
                     shape: null,
                     occluded: false,
-                    objectID: tag.clientID ?? null,
+                    objectID: objectNumber(tag.id),
+                    clientID: tag.clientID ?? null,
                 };
             }),
             tracks: collection.tracks.map((track) => {
@@ -199,7 +209,8 @@ export default class AnnotationsFilter {
                     type: ObjectType.TRACK,
                     shape: track.shapes[0]?.type ?? null,
                     occluded: null,
-                    objectID: track.clientID ?? null,
+                    objectID: objectNumber(track.id),
+                    clientID: track.clientID ?? null,
                 };
             }),
         };
@@ -212,7 +223,7 @@ export default class AnnotationsFilter {
 
         const converted = this._convertSerializedObjectStates(statesData);
         return converted
-            .map((state) => state.objectID)
+            .map((state) => state.clientID)
             .filter((_, index) => jsonLogic.apply(filters[0], converted[index]));
     }
 
@@ -231,11 +242,11 @@ export default class AnnotationsFilter {
 
         const converted = this._convertSerializedCollection(collection, labelsSpec);
         return {
-            shapes: converted.shapes.map((shape) => shape.objectID)
+            shapes: converted.shapes.map((shape) => shape.clientID)
                 .filter((_, index) => jsonLogic.apply(filters[0], converted.shapes[index])),
-            tags: converted.tags.map((shape) => shape.objectID)
+            tags: converted.tags.map((shape) => shape.clientID)
                 .filter((_, index) => jsonLogic.apply(filters[0], converted.tags[index])),
-            tracks: converted.tracks.map((shape) => shape.objectID)
+            tracks: converted.tracks.map((shape) => shape.clientID)
                 .filter((_, index) => jsonLogic.apply(filters[0], converted.tracks[index])),
         };
     }
