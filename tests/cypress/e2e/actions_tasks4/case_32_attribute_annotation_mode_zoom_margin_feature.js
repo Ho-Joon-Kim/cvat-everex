@@ -51,7 +51,11 @@ context('Attribute annotation mode (AAM) zoom padding feature', () => {
         it('Change AAM zoom padding on workspace with rectangle', () => {
             cy.get('.cvat-attribute-annotation-sidebar-object-switcher-right').click();
             cy.get('.cvat-attribute-annotation-sidebar-object-switcher-left').click();
-            cy.get('.cvat-attribute-annotation-sidebar-object-switcher').should('contain', `${labelName} 1 [1/2]`);
+            cy.get('.cvat-attribute-annotation-sidebar-object-switcher')
+                .should('contain', `${labelName} `)
+                .invoke('text')
+                // the object number is the last 4 digits of its server ID, or "new" before it is saved
+                .should('match', / (new|\d{4}) \[1\/2\]$/);
             cy.getScaleValue().then((scaleBeforeChangeZoomPadding) => {
                 changeSettingsZoomPadding(150);
                 cy.getScaleValue().then((scaleAfterChangeZoomPadding) => {
@@ -62,7 +66,11 @@ context('Attribute annotation mode (AAM) zoom padding feature', () => {
 
         it('Change AAM zoom padding on workspace with tag', () => {
             cy.get('.cvat-attribute-annotation-sidebar-object-switcher-right').click();
-            cy.get('.cvat-attribute-annotation-sidebar-object-switcher').should('contain', `${labelName} 2 [2/2]`);
+            cy.get('.cvat-attribute-annotation-sidebar-object-switcher')
+                .should('contain', `${labelName} `)
+                .invoke('text')
+                // the object number is the last 4 digits of its server ID, or "new" before it is saved
+                .should('match', / (new|\d{4}) \[2\/2\]$/);
             cy.getScaleValue().then((scaleBeforeChangeZoomPadding) => {
                 changeSettingsZoomPadding(200);
                 cy.getScaleValue().then((scaleAfterChangeZoomPadding) => {
