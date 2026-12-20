@@ -21,6 +21,7 @@ import { CombinedState } from 'reducers';
 import { platformInfoV2 } from 'utils/platform-checker';
 import { useDialogPositioning } from './use-dialog-positioning';
 import { confirmIssueDeletion, formatIssueDeleteShortcutHint } from './confirm-issue-deletion';
+import useIssueHover from './use-issue-hover';
 
 interface Props {
     issue: Issue;
@@ -65,6 +66,7 @@ export default function IssueDialog(props: Props): JSX.Element {
         clientCoordinates,
         canvasRect,
     } = props;
+    const hoverHandlers = useIssueHover(onHoverStart, onHoverEnd);
 
     const { id, comments } = issue;
 
@@ -149,8 +151,8 @@ export default function IssueDialog(props: Props): JSX.Element {
             style={{ top: position.top, left: position.left, transform: `scale(${scale}) rotate(${angle}deg)` }}
             ref={ref}
             className='cvat-issue-dialog'
-            onMouseEnter={onHoverStart}
-            onMouseLeave={onHoverEnd}
+            onMouseEnter={hoverHandlers.onMouseEnter}
+            onMouseLeave={hoverHandlers.onMouseLeave}
         >
             <Row className='cvat-issue-dialog-header' justify='space-between'>
                 <Col>

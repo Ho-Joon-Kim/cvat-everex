@@ -112,7 +112,6 @@ function ObjectItemComponent(props: Props): JSX.Element {
                     jobInstance={jobInstance}
                     readonly={readonly}
                     serverID={serverID}
-                    clientID={clientID}
                     labelID={labelID}
                     labels={labels}
                     shapeType={shapeType}

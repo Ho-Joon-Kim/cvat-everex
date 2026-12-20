@@ -12,6 +12,7 @@ import { CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
 
 import { Issue } from 'cvat-core-wrapper';
 import CVATTooltip from 'components/common/cvat-tooltip';
+import useIssueHover from './use-issue-hover';
 
 interface Props {
     issue: Issue;
@@ -31,6 +32,7 @@ export default function HiddenIssueLabel(props: Props): ReactPortal {
     const {
         issue, top, left, angle, scale, resolved, onClick, highlight, blur, onHoverStart, onHoverEnd,
     } = props;
+    const hoverHandlers = useIssueHover(onHoverStart, onHoverEnd);
 
     const { id, comments } = issue;
     const ref = useRef<HTMLElement>(null);
@@ -70,8 +72,8 @@ export default function HiddenIssueLabel(props: Props): ReactPortal {
                 ref={ref}
                 id={elementID}
                 onClick={onClick}
-                onMouseEnter={onHoverStart}
-                onMouseLeave={onHoverEnd}
+                onMouseEnter={hoverHandlers.onMouseEnter}
+                onMouseLeave={hoverHandlers.onMouseLeave}
                 style={{ top, left, transform: `scale(${scale}) rotate(${angle}deg)` }}
                 className='cvat-hidden-issue-label'
             >

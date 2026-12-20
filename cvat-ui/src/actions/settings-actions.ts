@@ -434,7 +434,12 @@ export function restoreSettingsAsync(): ThunkAction {
         const state: CombinedState = getState();
         const { settings, shortcuts } = state;
 
-        dispatch(shortcutsActions.setDefaultShortcuts(structuredClone(shortcuts.keyMap)));
+        // This runs on every settings modal mount, i.e. again after logout/login in the same tab.
+        // keyMap survives logout with the user's custom keys applied, so keep defaults captured earlier
+        // and take only shortcuts that were not known yet from the current keyMap.
+        dispatch(shortcutsActions.setDefaultShortcuts(
+            structuredClone({ ...shortcuts.keyMap, ...shortcuts.defaultState }),
+        ));
 
         const settingsString = localStorage.getItem('clientSettings') as string;
         if (!settingsString) return;

@@ -20,7 +20,6 @@ import ColorPicker from './color-picker';
 interface Props {
     jobInstance: any;
     readonly: boolean;
-    clientID: number;
     serverID: number | null;
     labelID: number;
     labels: any[];
