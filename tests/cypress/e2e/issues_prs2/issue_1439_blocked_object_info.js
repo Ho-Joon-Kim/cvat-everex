@@ -47,7 +47,7 @@ context('Information about a blocked object disappears if hover the cursor over 
             cy.get('#cvat_canvas_shape_2').trigger('mousemove');
         });
         it('Information about 1st object not exist', () => {
-            cy.get('#cvat_canvas_text_content').contains(`${labelName} 1`).should('not.exist');
+            cy.get('#cvat_canvas_text_content .cvat_canvas_text[data-client-id="1"]').should('not.exist');
         });
     });
 });

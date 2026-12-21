@@ -136,7 +136,9 @@ context('Settings. Text size/position. Text labels content.', () => {
     function testLabelTextContent(id) {
         cy.get(`.cvat_canvas_text[data-client-id="${id}"]`).then(($labelText) => {
             const labelText = $labelText.text();
-            expect(labelText).include(`${labelName} ${id} (manual)`);
+            // the object number is the last 4 digits of the server ID, or "new" before it is saved
+            expect(labelText).include(`${labelName} `);
+            expect(labelText).match(/ (new|\d{4}) \(manual\)/);
             expect(labelText).include(`${attrName}: ${textDefaultValue}`);
         });
     }

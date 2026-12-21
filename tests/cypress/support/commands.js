@@ -578,6 +578,14 @@ Cypress.Commands.add('checkPopoverHidden', (objectType) => {
     cy.get(`.cvat-${objectType}-popover`).should('be.hidden');
 });
 
+// The sidebar shows the last 4 digits of the object's server ID, or "new" before it is saved,
+// not its clientID (which the element IDs still use).
+Cypress.Commands.add('checkObjectNumber', (clientID) => {
+    cy.get(`#cvat-objects-sidebar-state-item-${clientID} .cvat-objects-sidebar-state-item-object-number`)
+        .invoke('text')
+        .should('match', /^(new|\d{4})$/);
+});
+
 Cypress.Commands.add('checkObjectParameters', (objectParameters, objectType) => {
     const listCanvasShapeId = [];
     cy.document().then((doc) => {
@@ -587,9 +595,9 @@ Cypress.Commands.add('checkObjectParameters', (objectParameters, objectType) => 
         }
         const maxId = Math.max(...listCanvasShapeId);
         cy.get(`#cvat_canvas_shape_${maxId}`).should('be.visible');
+        cy.checkObjectNumber(maxId);
         cy.get(`#cvat-objects-sidebar-state-item-${maxId}`)
-            .should('contain', maxId)
-            .and('contain', `${objectType} ${objectParameters.type.toUpperCase()}`)
+            .should('contain', `${objectType} ${objectParameters.type.toUpperCase()}`)
             .within(() => {
                 cy.get('.ant-select-selection-item').should('have.text', selectedValueGlobal);
             });

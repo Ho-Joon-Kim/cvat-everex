@@ -44,13 +44,15 @@ context(
             });
             it('Create three points as different objects', () => {
                 cy.createPoint(createFirstPointsShape);
-                cy.get('#cvat-objects-sidebar-state-item-1').should('contain', '1').and('contain', 'POINTS SHAPE');
+                cy.checkObjectNumber(1);
+                cy.get('#cvat-objects-sidebar-state-item-1').should('contain', 'POINTS SHAPE');
                 cy.createPoint(createSecondPointsShape);
-                cy.get('#cvat-objects-sidebar-state-item-2').should('contain', '2').and('contain', 'POINTS SHAPE');
+                cy.checkObjectNumber(2);
+                cy.get('#cvat-objects-sidebar-state-item-2').should('contain', 'POINTS SHAPE');
                 cy.createPoint(createThirdPointsShape);
+                cy.checkObjectNumber(3);
                 cy.get('#cvat-objects-sidebar-state-item-3')
-                    .should('contain', '3')
-                    .and('contain', 'POINTS SHAPE')
+                    .should('contain', 'POINTS SHAPE')
                     .should('have.attr', 'style')
                     .then(($bgcolor) => {
                         bgcolor = $bgcolor; // Get style attr "background-color"

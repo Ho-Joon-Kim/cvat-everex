@@ -25,7 +25,8 @@ context('Points track it is still invisible on next frames', () => {
     describe(`Testing issue "${issueId}"`, () => {
         it('Create a points track', () => {
             cy.createPoint(createPointsTrack);
-            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', '1').and('contain', 'POINTS TRACK');
+            cy.checkObjectNumber(1);
+            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', 'POINTS TRACK');
         });
         it('Switch outside property', () => {
             cy.get('#cvat_canvas_shape_1').trigger('mousemove');

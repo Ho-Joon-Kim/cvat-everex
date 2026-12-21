@@ -31,7 +31,8 @@ context('When delete a point, the required point is deleted.', () => {
     describe(`Testing issue "${issueId}"`, () => {
         it('Crearte polyline', () => {
             cy.createPolyline(createPolylinesShape);
-            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', '1').and('contain', 'POLYLINE SHAPE');
+            cy.checkObjectNumber(1);
+            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', 'POLYLINE SHAPE');
         });
         it('Get points coordinates from created polyline', () => {
             cy.get('#cvat_canvas_shape_1')
