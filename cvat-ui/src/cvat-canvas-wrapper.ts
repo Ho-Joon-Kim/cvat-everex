@@ -11,6 +11,7 @@ import {
     InteractionData as _InteractionData,
     InteractionResult as _InteractionResult,
     HighlightSeverity as _HighlightSeverity,
+    objectNumber,
 } from 'cvat-canvas/src/typescript/canvas';
 
 export function convertShapesForInteractor(shapes: InteractionResult[], type: 'points' | 'rectangle', button: number): number[][] {
@@ -35,5 +36,5 @@ export type HighlightSeverity = _HighlightSeverity;
 export type CanvasHint = _CanvasHint;
 
 export {
-    Canvas, CanvasMode, RectDrawingMethod, CuboidDrawingMethod,
+    Canvas, CanvasMode, RectDrawingMethod, CuboidDrawingMethod, objectNumber,
 };

@@ -32,6 +32,7 @@ import {
     ActiveControl,
 } from 'reducers';
 import { ObjectState, ObjectType, ShapeType } from 'cvat-core-wrapper';
+import { objectNumber } from 'cvat-canvas-wrapper';
 import { filterAnnotations } from 'utils/filter-annotations';
 import { registerComponentShortcuts } from 'actions/shortcuts-actions';
 import { ShortcutScope } from 'utils/enums';
@@ -313,7 +314,8 @@ function compareByObjectNumber(a: ObjectState, b: ObjectState): number {
         if (b.serverID) return 1;
         return (a.clientID as number) - (b.clientID as number);
     }
-    return (a.serverID % 10000) - (b.serverID % 10000) || a.serverID - b.serverID;
+    // numbers are zero-padded to the same width, so they compare as strings
+    return objectNumber(a.serverID).localeCompare(objectNumber(b.serverID)) || a.serverID - b.serverID;
 }
 
 function sortAndMap(objectStates: ObjectState[], ordering: StatesOrdering): number[] {

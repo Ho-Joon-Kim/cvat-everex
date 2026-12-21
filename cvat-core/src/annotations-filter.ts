@@ -9,7 +9,8 @@ import { AttributeType, ObjectType, ShapeType } from './enums';
 import { SerializedCollection } from './server-response-types';
 import { Attribute, Label } from './labels';
 
-// ObjectID is the number the UI shows for an object: the last four digits of its server ID.
+// ObjectID is the number the UI shows for an object: the last four digits of its server ID
+// (see objectNumber() in cvat-canvas/src/typescript/shared.ts, which formats it for display).
 // Objects that are not saved yet have no number.
 function objectNumber(serverID: number | null | undefined): number | null {
     return serverID ? serverID % 10000 : null;
