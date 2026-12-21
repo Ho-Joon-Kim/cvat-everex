@@ -33,8 +33,9 @@ context('Always show object details feature', () => {
 
     function checkShowDetails(stateFirstDetails, stateSecondDetails) {
         cy.get('#cvat_canvas_text_content').within(() => {
-            cy.contains(`${labelName} 1`).should(stateFirstDetails);
-            cy.contains(`${labelName} 2`).should(stateSecondDetails);
+            // the text shows the object number (server ID based), not the clientID, so find it by clientID
+            cy.get('.cvat_canvas_text[data-client-id="1"]').should(stateFirstDetails);
+            cy.get('.cvat_canvas_text[data-client-id="2"]').should(stateSecondDetails);
         });
     }
 

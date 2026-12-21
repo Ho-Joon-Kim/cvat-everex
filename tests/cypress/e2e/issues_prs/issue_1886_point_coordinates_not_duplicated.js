@@ -30,7 +30,8 @@ context("Point coordinates are not duplicated while polygon's interpolation.", (
     describe(`Testing issue "${issueId}"`, () => {
         it('Create a polygon', () => {
             cy.createPolygon(createPolygonTrack);
-            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', '1').and('contain', 'POLYGON TRACK');
+            cy.checkObjectNumber(1);
+            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', 'POLYGON TRACK');
         });
         it('Go next with a step', () => {
             cy.get('.cvat-player-forward-button').click();

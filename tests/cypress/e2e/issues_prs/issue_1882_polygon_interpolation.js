@@ -42,7 +42,8 @@ context("The points of the previous polygon mustn't appear while polygon's inter
     describe(`Testing issue "${issueId}"`, () => {
         it('Create a polygon', () => {
             cy.createPolygon(createPolygonTrack);
-            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', '1').and('contain', 'POLYGON TRACK');
+            cy.checkObjectNumber(1);
+            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', 'POLYGON TRACK');
         });
         it('Redraw the polygon', () => {
             const keyCodeN = 78;

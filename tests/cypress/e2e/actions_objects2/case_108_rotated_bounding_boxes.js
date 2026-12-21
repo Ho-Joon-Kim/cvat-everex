@@ -101,9 +101,9 @@ context('Rotated bounding boxes.', () => {
             cy.get('body').type('m');
             cy.goCheckFrameNumber(2);
             cy.get('#cvat_canvas_shape_4').should('be.hidden');
+            cy.checkObjectNumber(4);
             cy.get('#cvat-objects-sidebar-state-item-4')
-                .should('contain', '4')
-                .and('contain', 'RECTANGLE TRACK')
+                .should('contain', 'RECTANGLE TRACK')
                 .within(() => {
                     cy.get('.cvat-object-item-button-keyframe').click();
                     cy.get('.cvat-object-item-button-keyframe-enabled').should('not.exist');

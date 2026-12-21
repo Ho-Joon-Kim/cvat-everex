@@ -38,12 +38,14 @@ context('Filter property "shape" work correctly', () => {
     describe(`Testing issue "${issueId}"`, () => {
         it('Create a rectangle shape', () => {
             cy.createRectangle(createRectangleShape2Points);
-            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', '1').and('contain', 'RECTANGLE SHAPE');
+            cy.checkObjectNumber(1);
+            cy.get('#cvat-objects-sidebar-state-item-1').should('contain', 'RECTANGLE SHAPE');
         });
 
         it('Create a polygon', () => {
             cy.createPolygon(createPolygonShape);
-            cy.get('#cvat-objects-sidebar-state-item-2').should('contain', '2').and('contain', 'POLYGON SHAPE');
+            cy.checkObjectNumber(2);
+            cy.get('#cvat-objects-sidebar-state-item-2').should('contain', 'POLYGON SHAPE');
         });
 
         it('Set a filter: "shape == "polygon""', () => {
