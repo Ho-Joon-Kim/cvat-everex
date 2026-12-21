@@ -13,7 +13,7 @@ import { ColorBy } from 'reducers';
 import CVATTooltip from 'components/common/cvat-tooltip';
 import LabelSelector from 'components/label-selector/label-selector';
 import { ObjectType, ShapeType } from 'cvat-core-wrapper';
-import { objectNumber } from 'utils/object-number';
+import { objectNumber } from 'cvat-canvas-wrapper';
 import ItemMenu from './object-item-menu';
 import ColorPicker from './color-picker';
 
@@ -99,7 +99,9 @@ function ItemTopComponent(props: Props): JSX.Element {
     return (
         <Row align='middle'>
             <Col span={10}>
-                <Text style={{ fontSize: 12 }}>{objectNumber(serverID)}</Text>
+                <Text className='cvat-objects-sidebar-state-item-object-number' style={{ fontSize: 12 }}>
+                    {objectNumber(serverID)}
+                </Text>
                 {isGroundTruth ? <Text style={{ fontSize: 12 }}>&nbsp;GT</Text> : null}
                 <br />
                 <Text

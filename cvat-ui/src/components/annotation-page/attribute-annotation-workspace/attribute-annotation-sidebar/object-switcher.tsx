@@ -8,7 +8,7 @@ import Button from 'antd/lib/button';
 import { LeftOutlined, RightOutlined } from '@ant-design/icons';
 
 import CVATTooltip from 'components/common/cvat-tooltip';
-import { objectNumber } from 'utils/object-number';
+import { objectNumber } from 'cvat-canvas-wrapper';
 
 interface Props {
     currentLabel: string;

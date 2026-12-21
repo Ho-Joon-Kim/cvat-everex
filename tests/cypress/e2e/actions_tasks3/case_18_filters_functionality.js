@@ -79,6 +79,8 @@ context('Filters functionality.', () => {
 
     const cvatCanvasShapeList = [];
     const cvatFiltesList = [];
+    // ObjectID is the number shown in the sidebar (last 4 digits of the server ID), read after saving
+    let polygonTrackObjectID = null;
 
     function checkingFilterApplication(ids) {
         for (let i = 0; i < cvatCanvasShapeList.length; i++) {
@@ -112,6 +114,14 @@ context('Filters functionality.', () => {
                 }
             });
             cy.createEllipse(createEllipseTrack);
+            // unsaved objects have no ObjectID, so save to get one
+            cy.saveJob();
+            cy.get('#cvat-objects-sidebar-state-item-4 .cvat-objects-sidebar-state-item-object-number')
+                .invoke('text')
+                .should('match', /^\d{4}$/)
+                .then((text) => {
+                    polygonTrackObjectID = Number(text);
+                });
         });
 
         it('Filter: shape == "polygon". Only the polygon exist.', () => {
@@ -216,12 +226,17 @@ context('Filters functionality.', () => {
             cy.clearFilters(); // Clear filters
         });
 
-        it('Filter: objectID == 4. Only the objects with same id exist (polygon track).', () => {
-            const textFilter = 'objectID == 4';
+        it('Filter: objectID == <number of the polygon track>. Only the polygon track exists.', () => {
+            const textFilter = `objectID == ${polygonTrackObjectID}`;
             cvatFiltesList.push(textFilter);
             cy.addFiltersRule(0);
             cy.setFilter({
-                groupIndex: 0, ruleIndex: 0, field: 'ObjectID', operator: '==', value: 4, submit: true,
+                groupIndex: 0,
+                ruleIndex: 0,
+                field: 'ObjectID',
+                operator: '==',
+                value: polygonTrackObjectID,
+                submit: true,
             });
             // #cvat_canvas_shape_4, #cvat-objects-sidebar-state-item-4
             checkingFilterApplication([4]);
@@ -323,8 +338,8 @@ context('Filters functionality.', () => {
             checkingFilterApplication([1, 3]);
         });
 
-        it('Select filter: objectID == 4', () => {
-            cy.selectFilterValue(new RegExp('^objectID == 4$'));
+        it('Select filter: objectID == <number of the polygon track>', () => {
+            cy.selectFilterValue(`objectID == ${polygonTrackObjectID}`);
             checkingFilterApplication([4]);
         });
     });

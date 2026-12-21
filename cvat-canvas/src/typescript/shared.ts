@@ -61,7 +61,11 @@ export interface DrawnState {
 
 // The number shown in an object's text label: last four digits of the server ID,
 // "new" until the object is first saved.
-// Keep in sync with objectNumber() in cvat-ui/src/utils/object-number.ts.
+// The number shown for an annotation object (canvas text, objects sidebar, attribute-annotation
+// switcher). clientID is renumbered on every job load and shifts when objects are added or removed,
+// so people cannot use it to refer to an object: use the last four digits of the server ID instead
+// (zero-padded), and "new" until the object is first saved. The UI imports this one through
+// cvat-canvas-wrapper; the ObjectID filter in cvat-core/src/annotations-filter.ts uses the same rule.
 export function objectNumber(serverID: number | null | undefined): string {
     if (!serverID) return 'new';
     return String(serverID % 10000).padStart(4, '0');
