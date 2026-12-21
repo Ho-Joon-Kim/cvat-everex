@@ -50,6 +50,15 @@ $issue-hover-color: #fadb14;
     box-shadow: 0 0 $grid-unit-size * 1.5 $issue-hover-color;
 }
 
+// keypoints marked by the issue hovered on the canvas (label or dialog), see issue-keypoints.ts
+circle.cvat-issue-hovered-point {
+    stroke: $issue-hover-color !important;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(1.8);
+    filter: drop-shadow(0 0 3px $issue-hover-color) drop-shadow(0 0 3px $issue-hover-color);
+}
+
 .cvat-conflict-label {
     position: absolute;
     min-width: 2 * $grid-unit-size;

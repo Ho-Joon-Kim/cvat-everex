@@ -24,6 +24,7 @@ import HiddenIssueLabel from './hidden-issue-label';
 import IssueDialog from './issue-dialog';
 import ConflictLabel from './conflict-label';
 import { confirmIssueDeletion } from './confirm-issue-deletion';
+import { highlightIssuePoints, blurIssuePoints } from './issue-keypoints';
 
 const componentShortcuts = {
     DELETE_ISSUE: {
@@ -250,13 +251,15 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
             }
         };
 
-        // hovering an issue on the canvas marks its region the same way as hovering it in the sidebar list
+        // hovering an issue on the canvas marks its region the same way as hovering it in the sidebar list,
+        // and the keypoints the region points at
         const onHoverStart = (): void => {
             highlight();
             const element = window.document.getElementById(`cvat_canvas_issue_region_${id}`);
             if (element) {
                 element.setAttribute('fill', 'url(#cvat_issue_region_pattern_2)');
             }
+            highlightIssuePoints(id);
         };
 
         const onHoverEnd = (): void => {
@@ -264,6 +267,7 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
             if (element) {
                 element.setAttribute('fill', 'url(#cvat_issue_region_pattern_1)');
             }
+            blurIssuePoints();
             blur();
         };
 

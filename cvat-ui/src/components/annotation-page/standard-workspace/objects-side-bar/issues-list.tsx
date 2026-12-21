@@ -18,6 +18,7 @@ import {
 } from 'actions/annotation-actions';
 import { reviewActions } from 'actions/review-actions';
 import CVATTooltip from 'components/common/cvat-tooltip';
+import { highlightIssuePoints, blurIssuePoints } from 'components/annotation-page/review/issue-keypoints';
 import { ActiveControl, CombinedState, Workspace } from 'reducers';
 import Paragraph from 'antd/lib/typography/Paragraph';
 import { ConflictSeverity, QualityConflict, Issue } from 'cvat-core-wrapper';
@@ -218,6 +219,9 @@ export default function LabelsListComponent(): JSX.Element {
                                     }
                                     dispatch(activateObject(null, null, null));
                                     dispatch(reviewActions.hoverIssue(frameIssue.id ?? null));
+                                    if (typeof frameIssue.id === 'number') {
+                                        highlightIssuePoints(frameIssue.id);
+                                    }
                                 }}
                                 onMouseLeave={() => {
                                     const element = window.document.getElementById(
@@ -230,6 +234,7 @@ export default function LabelsListComponent(): JSX.Element {
                                         }
                                     }
                                     dispatch(reviewActions.hoverIssue(null));
+                                    blurIssuePoints();
                                 }}
                             >
                                 <Row justify='space-between'>
