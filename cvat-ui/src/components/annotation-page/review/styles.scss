@@ -5,6 +5,8 @@
 
 @import 'base';
 
+$issue-hover-color: #fadb14;
+
 .cvat-create-issue-dialog {
     position: absolute;
     pointer-events: auto;
@@ -36,6 +38,16 @@
     &:hover {
         opacity: 1;
     }
+}
+
+// the issue hovered in the sidebar Issues tab: its region turns yellow on the canvas,
+// mark its label/dialog the same color and bring it over the overlapping ones
+.cvat-hidden-issue-label.cvat-issue-hovered,
+.cvat-issue-dialog.cvat-issue-hovered {
+    opacity: 1;
+    z-index: 101;
+    outline: 3px solid $issue-hover-color;
+    box-shadow: 0 0 $grid-unit-size * 1.5 $issue-hover-color;
 }
 
 .cvat-conflict-label {

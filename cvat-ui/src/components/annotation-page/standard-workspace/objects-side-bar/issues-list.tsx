@@ -217,6 +217,7 @@ export default function LabelsListComponent(): JSX.Element {
                                         element.style.display = 'block';
                                     }
                                     dispatch(activateObject(null, null, null));
+                                    dispatch(reviewActions.hoverIssue(frameIssue.id ?? null));
                                 }}
                                 onMouseLeave={() => {
                                     const element = window.document.getElementById(
@@ -228,6 +229,7 @@ export default function LabelsListComponent(): JSX.Element {
                                             element.style.display = 'none';
                                         }
                                     }
+                                    dispatch(reviewActions.hoverIssue(null));
                                 }}
                             >
                                 <Row justify='space-between'>

@@ -31,6 +31,7 @@ export enum ReviewActionTypes {
     SUBMIT_REVIEW_FAILED = 'SUBMIT_REVIEW_FAILED',
     SWITCH_ISSUES_HIDDEN_FLAG = 'SWITCH_ISSUES_HIDDEN_FLAG',
     SWITCH_RESOLVED_ISSUES_HIDDEN_FLAG = 'SWITCH_RESOLVED_ISSUES_HIDDEN_FLAG',
+    HOVER_ISSUE = 'HOVER_ISSUE',
 }
 
 export const reviewActions = {
@@ -65,6 +66,7 @@ export const reviewActions = {
     switchIssuesHiddenResolvedFlag: (hidden: boolean) => (
         createAction(ReviewActionTypes.SWITCH_RESOLVED_ISSUES_HIDDEN_FLAG, { hidden })
     ),
+    hoverIssue: (issueId: number | null) => createAction(ReviewActionTypes.HOVER_ISSUE, { issueId }),
 };
 
 export type ReviewActions = ActionUnion<typeof reviewActions>;

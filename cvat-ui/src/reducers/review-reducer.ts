@@ -22,6 +22,7 @@ const defaultState: ReviewState = {
     },
     issuesHidden: false,
     issuesResolvedHidden: false,
+    hoveredIssueID: null,
     fetching: {
         jobId: null,
         issueId: null,
@@ -89,6 +90,13 @@ export default function (state: ReviewState = defaultState, action: any): Review
                 ...state,
                 frameIssues: state.issues.filter((issue: any): boolean => issue.frame === frame),
                 frameConflicts,
+                hoveredIssueID: null,
+            };
+        }
+        case ReviewActionTypes.HOVER_ISSUE: {
+            return {
+                ...state,
+                hoveredIssueID: action.payload.issueId,
             };
         }
         case ReviewActionTypes.START_ISSUE: {
@@ -188,6 +196,7 @@ export default function (state: ReviewState = defaultState, action: any): Review
                 ...state,
                 issues,
                 frameIssues,
+                hoveredIssueID: state.hoveredIssueID === issueId ? null : state.hoveredIssueID,
             };
         }
         case AnnotationActionTypes.CLOSE_JOB:
