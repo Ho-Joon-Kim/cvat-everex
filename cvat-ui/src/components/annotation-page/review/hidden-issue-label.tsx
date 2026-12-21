@@ -26,11 +26,12 @@ interface Props {
     blur: () => void;
     onHoverStart: () => void;
     onHoverEnd: () => void;
+    hovered: boolean;
 }
 
 export default function HiddenIssueLabel(props: Props): ReactPortal {
     const {
-        issue, top, left, angle, scale, resolved, onClick, highlight, blur, onHoverStart, onHoverEnd,
+        issue, top, left, angle, scale, resolved, onClick, highlight, blur, onHoverStart, onHoverEnd, hovered,
     } = props;
     const hoverHandlers = useIssueHover(onHoverStart, onHoverEnd);
 
@@ -75,7 +76,7 @@ export default function HiddenIssueLabel(props: Props): ReactPortal {
                 onMouseEnter={hoverHandlers.onMouseEnter}
                 onMouseLeave={hoverHandlers.onMouseLeave}
                 style={{ top, left, transform: `scale(${scale}) rotate(${angle}deg)` }}
-                className='cvat-hidden-issue-label'
+                className={`cvat-hidden-issue-label${hovered ? ' cvat-issue-hovered' : ''}`}
             >
                 {resolved ? (
                     <CheckCircleOutlined className='cvat-hidden-issue-resolved-indicator' />

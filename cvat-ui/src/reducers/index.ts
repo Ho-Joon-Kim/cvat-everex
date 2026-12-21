@@ -978,6 +978,8 @@ export interface ReviewState {
     }
     issuesHidden: boolean;
     issuesResolvedHidden: boolean;
+    // issue hovered in the sidebar Issues tab, its label/dialog on the canvas is highlighted
+    hoveredIssueID: number | null;
     conflicts: QualityConflict[];
     frameConflicts: QualityConflict[];
     fetching: {

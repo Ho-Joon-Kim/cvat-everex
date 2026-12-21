@@ -41,6 +41,7 @@ interface Props {
     blur: () => void;
     onHoverStart: () => void;
     onHoverEnd: () => void;
+    hovered: boolean;
 }
 
 export default function IssueDialog(props: Props): JSX.Element {
@@ -63,6 +64,7 @@ export default function IssueDialog(props: Props): JSX.Element {
         blur,
         onHoverStart,
         onHoverEnd,
+        hovered,
         clientCoordinates,
         canvasRect,
     } = props;
@@ -150,7 +152,7 @@ export default function IssueDialog(props: Props): JSX.Element {
         <div
             style={{ top: position.top, left: position.left, transform: `scale(${scale}) rotate(${angle}deg)` }}
             ref={ref}
-            className='cvat-issue-dialog'
+            className={`cvat-issue-dialog${hovered ? ' cvat-issue-hovered' : ''}`}
             onMouseEnter={hoverHandlers.onMouseEnter}
             onMouseLeave={hoverHandlers.onMouseLeave}
         >

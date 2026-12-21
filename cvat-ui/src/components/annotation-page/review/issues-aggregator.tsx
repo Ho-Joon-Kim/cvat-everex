@@ -63,6 +63,7 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
         showConflicts,
         highlightedConflict,
         activeControl,
+        hoveredIssueID,
     } = useSelector((state: CombinedState) => ({
         frameIssues: state.review.frameIssues,
         issuesHidden: state.review.issuesHidden,
@@ -78,6 +79,7 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
         showConflicts: state.settings.shapes.showGroundTruth,
         highlightedConflict: state.annotation.annotations.highlightedConflict,
         activeControl: state.annotation.canvas.activeControl,
+        hoveredIssueID: state.review.hoveredIssueID,
     }), shallowEqual);
     const keyMap = useSelector((state: CombinedState) => state.shortcuts.keyMap);
 
@@ -280,6 +282,7 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
                     blur={blur}
                     onHoverStart={onHoverStart}
                     onHoverEnd={onHoverEnd}
+                    hovered={hoveredIssueID === id}
                     clientCoordinates={canvasInstance.translateFromSVG([minX, minY]) as [number, number]}
                     canvasRect={canvasRect}
                     collapse={() => {
@@ -311,6 +314,7 @@ export default function IssueAggregatorComponent(): JSX.Element | null {
                     blur={blur}
                     onHoverStart={onHoverStart}
                     onHoverEnd={onHoverEnd}
+                    hovered={hoveredIssueID === id}
                     onClick={() => {
                         setExpandedIssue(id);
                     }}
